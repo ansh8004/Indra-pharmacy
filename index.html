@@ -548,7 +548,16 @@
     }
 
     // Edit Modal Logic
+    const ADMIN_PIN = "8736"; // Apna 4-digit PIN yahan badal lein
+
     function openEditModal() {
+      const enteredPin = prompt("Owner / Admin PIN daalein:");
+      if (enteredPin === null) return;
+      if (enteredPin.trim() !== ADMIN_PIN) {
+        alert("Galat PIN! Sirf owner hi update kar sakte hain.");
+        return;
+      }
+
       document.getElementById('in-store').value = pharmacyData.storeName;
       document.getElementById('in-holder').value = pharmacyData.holderName;
       document.getElementById('in-phone').value = pharmacyData.phone;
@@ -563,11 +572,6 @@
       document.getElementById('in-stock-csv').value = csvLines.join('\n');
       document.getElementById('edit-modal').classList.remove('hidden');
     }
-
-    function closeEditModal() {
-      document.getElementById('edit-modal').classList.add('hidden');
-    }
-
     function handlePhotoUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
